@@ -1,0 +1,197 @@
+/* The touch area of a narrow slot may be wider than the board, but never wider than the page. */
+.product { display: flex; flex-direction: column; overflow-x: clip; padding: 4px var(--side) 0; }
+.product__top { display: flex; align-items: center; justify-content: space-between; margin-right: -8px; }
+.product__back { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 9px; min-height: 44px; padding: 11px 0 5px; text-decoration: none; line-height: 1.3; }
+.product__back b { text-transform: uppercase; color: var(--price); }
+.product h1 { font-size: clamp(1.35rem, 1.05rem + 1.5vw, 2.2rem); }
+.product .lead { margin-top: 5px; line-height: 1.35; }
+.sizes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; max-width: 460px; margin-top: 12px; }
+.sizes .tile { min-height: 52px; font-stretch: 88%; }
+
+/* On phones the price and the button stay at the lower edge, so the drawing gets the stage. */
+.buy { order: 9; position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 18px; margin: 34px calc(var(--gutter) * -1) 0; padding: 9px calc(var(--gutter) + 4px) calc(11px + env(safe-area-inset-bottom)) var(--gutter); background: var(--page); border-top: 1.5px dashed var(--line-strong); }
+html:has(.buy) { scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.buy__price { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.2; }
+.buy__price b { display: block; font-size: 1.5rem; font-stretch: 108%; line-height: 1.1; color: var(--price); }
+.buy__row { display: flex; align-items: center; gap: 14px; }
+.buy__row .pad { flex: 1; }
+.buy__row .stepper { display: none; }
+.buy__in { grid-column: 1 / -1; order: -1; margin: -2px 0 7px; font-weight: 600; line-height: 1.3; }
+.buy__in:empty { display: none; }
+.fitpanel--open { order: 2; }
+.product__look { order: 1; }
+.product__more { order: 3; }
+.save { flex: none; width: 48px; height: 48px; }
+.save[aria-pressed='true'] { color: var(--price); }
+.stepper { flex: none; display: flex; align-items: center; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.stepper button { display: grid; place-items: center; width: 44px; height: 48px; padding: 0; border: 0; background: none; }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+.stepper svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.stepper output { min-width: 24px; text-align: center; font-weight: 650; }
+
+.fitpanel { display: grid; grid-template-columns: 104px 1fr; gap: 6px 16px; margin-top: 14px; padding: 14px 0; border-block: 1.5px dashed var(--line-strong); line-height: 1.38; }
+.fitpanel--open { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.fitpanel--open p { flex: 1 1 200px; }
+.fitpanel__board { --mm: calc(104px / 243.84); align-self: start; }
+.fitpanel__board .board--laptop { --mm: calc(104px / 340); }
+.fitpanel__board .board--itx { --mm: calc(104px / 170); }
+.fitpanel__sign { font-size: 1.125rem; }
+.fitpanel__text p + p { margin-top: 3px; }
+.fitpanel__text ul { margin-top: 5px; }
+.fitpanel__text li { position: relative; padding-left: 16px; color: var(--ink-2); font-size: 0.9375rem; }
+.fitpanel__text li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 8px; height: 5px; border-radius: 1px; background: #dfb25a; }
+.fitpanel__text a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+
+/* A detail of the stick over the same detail of the slot, both at the same scale. */
+.fitpanel { container-type: inline-size; }
+.notch { --mm: calc(min(100vw - 32px, 520px) / var(--window)); grid-column: 1 / -1; padding-top: 8px; }
+@supports (width: 1cqw) { .notch { --mm: calc(min(100cqw, 520px) / var(--window)); } }
+.notch__stick { position: relative; width: calc(var(--mm) * var(--window)); height: calc(var(--mm) * (var(--shown) + 0.4)); overflow: hidden; }
+.notch__stick .picture { position: absolute; left: calc(var(--mm) * var(--from) * -1); top: calc(var(--mm) * var(--rise) * -1); }
+.notch svg { width: calc(var(--mm) * var(--window)); }
+.notch__gap { fill: none; stroke: var(--no); stroke-width: 0.4; stroke-dasharray: 1 0.6; }
+.notch__slot { fill: #171a18; stroke: #59625d; stroke-width: 0.2; }
+.notch__pins { fill: none; stroke: #dfb25a; }
+.notch__key { fill: #f2f4ee; }
+.notch text { fill: var(--no); font-size: 3px; font-weight: 700; }
+.notch figcaption { padding-top: 8px; font-size: 0.9375rem; color: var(--ink-2); }
+
+.details { position: relative; margin-top: 18px; }
+.details__picture { container-type: inline-size; padding-bottom: calc(var(--lines) * 7px + 16px); }
+.details__picture > div { position: relative; --mm: min(calc(var(--room) / var(--w-mm)), calc(var(--roof, 330px) / var(--h-mm))); width: calc(var(--mm) * var(--w-mm)); margin: 0 auto; }
+.details__dot { position: absolute; left: calc(var(--mm) * var(--x)); top: calc(var(--mm) * var(--y)); z-index: 3; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: radial-gradient(circle, #000 0 2px, #ffd98c 2.6px 5.6px, #000 6.2px); }
+/* The same steps as in Details.tsx. */
+.details__dot.is-below { translate: 0 9px; }
+.details__dot.is-left { translate: -9px 0; }
+.details__dot.is-right { translate: 9px 0; }
+.details__lines { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; animation: appear 0.5s; }
+.details__lines path { fill: none; stroke: var(--lit-out); stroke-width: 1.6; stroke-linejoin: round; }
+.details ul { display: grid; gap: 12px; padding-left: calc(var(--lines) * 7px + 26px); }
+.details li { position: relative; }
+.details li::before { content: ''; position: absolute; left: -23px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, var(--hole) 0 2.4px, var(--lit-out) 3px 6.4px, var(--page) 7px); z-index: 3; }
+.details h3 { font-size: 1.0625rem; font-stretch: 105%; line-height: 1.5; }
+.details li p { color: var(--ink-2); line-height: 1.38; }
+
+/* A board and its words. The line runs down to the open one: it hangs in that row and reaches up as far as needed. */
+.tour { --mm: min(calc(var(--room) / var(--bw)), calc(var(--roof, 100vh) / var(--bh))); --bus: calc(var(--mm) * 5); margin-top: 22px; }
+/* The line comes from above the list and is cut off at its top edge. 12 px more on the left keep the rings whole. */
+.tour ul { position: relative; isolation: isolate; overflow: hidden; margin-left: -12px; padding-left: calc(var(--bus) * 2 + 20px); }
+.tour .bus { left: calc(var(--bus) * -1 - 8px - var(--mm) * 5); bottom: calc(100% - 22px); height: 1200px; z-index: 1; }
+.tour .bus:not(.is-lit) { z-index: 0; }
+.tour .node::before { top: 22px; }
+.tour h3 button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: none; font-size: 1.0625rem; line-height: 1.4; text-align: left; }
+/* The list cuts off what sticks out, so the frame of the keyboard focus stays inside. */
+.tour h3 button:focus-visible { outline-offset: -3px; }
+.tour h3 b { font-stretch: 125%; font-weight: 700; text-transform: uppercase; }
+.tour h3 span { font-weight: 550; }
+.tour [aria-expanded='true'] b { color: var(--price); }
+.tour li p { max-width: 62ch; margin-top: -5px; padding-bottom: 10px; color: var(--ink-2); line-height: 1.42; }
+
+/* Other views of the part. The words stand beside a narrow one and below a wide one. */
+.sides { --mm: min(2.6px, calc(var(--room) / var(--widest)), calc(var(--up, 260px) / var(--tall))); display: grid; gap: 28px 24px; margin-top: 30px; }
+.sides figure { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 20px; }
+.sides figcaption { flex: 1 1 150px; max-width: 300px; font-size: 0.9375rem; color: var(--ink-2); line-height: 1.3; }
+/* A drawing brings some room for its shadow along. The part itself begins where the words begin. */
+.sides .picture, .plugs .picture { margin-left: calc(var(--mm) * var(--m) * -1); }
+/* The power plugs, all at one scale. The one for the board is 56.1 mm wide with its shadow, the others at most 28.6. */
+.plugs { --mm: min(5.4px, calc(var(--room) / 66)); margin-top: 32px; }
+.plugs h2 { font-size: 1.25rem; }
+.plugs ul { margin-top: 12px; }
+.plugs li { display: grid; grid-template-columns: calc(var(--mm) * 28.6) 1fr; gap: 7px 14px; align-items: center; padding: 14px 0; border-top: 1.5px dashed var(--line); }
+.plugs li > div { display: contents; }
+.plugs p, .plugs li:first-child :is(.picture, h3) { grid-column: 1 / -1; }
+.plugs h3 { font-size: 1.0625rem; line-height: 1.3; }
+.plugs p { max-width: 52ch; color: var(--ink-2); line-height: 1.38; }
+@media (min-width: 640px) {
+  .plugs { --mm: min(4.2px, calc((var(--room) - 24px) * 0.46 / 56.1)); }
+  .plugs li { grid-template-columns: calc(var(--mm) * 56.1) 1fr; gap: 24px; }
+  .plugs li > div { display: block; }
+  .plugs li:first-child .picture { grid-column: 1; }
+  .plugs p { margin-top: 3px; }
+}
+/* The width that the drawings may take. */
+.product__look { container-type: inline-size; --room: calc(100vw - 2 * var(--gutter)); }
+
+.product__more { margin-top: 32px; }
+.product__more h2 { font-size: 1.25rem; }
+.product__more > p { margin-top: 6px; max-width: 62ch; }
+.product__more section { margin-top: 30px; }
+.specs { margin-top: 16px; border-top: 1.5px dashed var(--line); }
+.specs div { display: grid; grid-template-columns: minmax(110px, 0.7fr) 1fr; gap: 12px; padding: 8px 0; border-bottom: 1.5px dashed var(--line); }
+.specs dt { color: var(--ink-2); font-stretch: 88%; }
+.specs dd { font-weight: 600; }
+
+.rows li { border-bottom: 1.5px dashed var(--line); }
+.partrow { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 14px; padding: 10px 0; }
+.partrow__picture { --mm: min(calc(88px / var(--pw)), calc(76px / var(--ph))); display: grid; justify-items: center; }
+.partrow__text { min-width: 0; line-height: 1.3; }
+.partrow__text p:first-child { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.partrow__text p:first-child a { font-weight: 600; text-decoration: none; padding: 6px 0; }
+.partrow__text b { padding: 6px 0; color: var(--price); }
+/* In a narrow list all prices stand in one place, under the name. */
+@media (max-width: 639px) {
+  .partrow__text p:first-child b { flex-basis: 100%; padding-top: 0; }
+  .partrow__text p:first-child a { padding-bottom: 2px; }
+}
+@media (max-width: 359px) {
+  .partrow { grid-template-columns: 62px 1fr auto; gap: 12px; }
+  .partrow__picture { --mm: min(calc(62px / var(--pw)), calc(76px / var(--ph))); }
+}
+
+@media (min-width: 900px) {
+  html:has(.buy) { scroll-padding-bottom: 14px; }
+  .product { display: grid; grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(32px, 5vw, 84px); padding-block: 14px 90px; }
+  .product__head { grid-area: 1 / 2; }
+  .buy { grid-area: 2 / 2; position: static; grid-template-columns: 1fr; margin: 12px 0 0; padding: 0; border: 0; }
+  .buy__price { display: flex; align-items: baseline; gap: 14px; font-size: 1rem; }
+  .buy__price b { font-size: 1.875rem; }
+  .buy__row { margin-top: 12px; }
+  .buy__row .pad { max-width: 300px; }
+  .buy__row .stepper { display: flex; }
+  .buy__in { order: 0; margin: 12px 0 0; }
+  .fitpanel { grid-area: 3 / 2; margin-top: 20px; }
+  .product__more { grid-area: 4 / 2; }
+  .product__look { grid-area: 1 / 1 / span 4; align-self: start; --room: 50vw; }
+  .details { --roof: 470px; margin-top: 26px; }
+  .tour { --roof: clamp(420px, 100vh - 200px, 760px); }
+  .details ul { gap: 16px; max-width: 660px; }
+  .plugs ul { border-bottom: 1.5px dashed var(--line); }
+  .sides { --up: 340px; }
+  .sides.is-pair { --mm: min(2.6px, calc((var(--room) - 24px) / var(--all))); grid-template-columns: repeat(2, auto); justify-content: start; }
+  .sides.is-pair figure { display: block; }
+}
+@media (min-width: 1100px) {
+  .has-twin { position: relative; }
+  .has-twin > * { --mm: min(calc((var(--room) - 14px) / var(--both)), calc(470px / var(--h-mm))); --from: calc((100% - 14px - var(--mm) * var(--both)) / 2); }
+  .has-twin .details__picture > div { --mm: inherit; margin-left: var(--from); }
+  .has-twin .details ul { max-width: calc(var(--from) + var(--mm) * var(--w-mm) - 12px); }
+  .has-twin .sides { position: absolute; top: 26px; right: 0; left: calc(var(--from) + var(--mm) * var(--w-mm) + 14px); margin: 0; }
+  .has-twin .sides figure { display: block; }
+}
+/* Here a board has room for its words beside it. The line leaves to the right and turns up or down to the open row. */
+.tour__right { display: none; }
+@media (min-width: 1280px) {
+  .product.is-board { grid-template-columns: minmax(0, 1fr) clamp(360px, 29vw, 440px); }
+  .tour {
+    --roof: clamp(480px, 100vh - 130px, 760px);
+    --mm: min(calc((var(--room) - 330px) / var(--bw)), calc(var(--roof) / var(--bh)));
+    --bus: calc(var(--mm) * 4);
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  /* From the back to the front: the quiet line, the lit line, the rings. */
+  .tour { isolation: isolate; }
+  .tour ul { isolation: auto; }
+  .tour .wire-down, .tour .way-down { display: none; }
+  .tour .way-right { display: block; }
+  .tour__right { display: block; position: absolute; z-index: 1; left: calc(var(--mm) * var(--bw)); top: 0; width: calc(var(--mm) * 34); height: calc(var(--mm) * var(--bh)); }
+  .tour ul { margin-left: calc(var(--mm) * 10 - 12px); }
+  .tour .bus.is-lit { display: none; }
+  /* The quiet line begins in the first ring. */
+  .tour li:first-child::after { content: ''; position: absolute; z-index: 1; top: 0; left: calc(var(--bus) * -1 - 20px); width: 24px; height: 14px; background: var(--page); }
+}
+@media (min-width: 900px) and (min-height: 850px) { .product__look.is-flat { position: sticky; top: 72px; } }
+/* iPhones from before 2022 do not know this unit. They keep the values above. */
+@supports (width: 1cqw) { .product__look { --room: 100cqw; } }

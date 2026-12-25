@@ -1,0 +1,9 @@
+node_modules
+dist
+.ssr
+.draw
+public/parts
+*.log
+.DS_Store
+.notes.md
+.shots/

@@ -1,0 +1,178 @@
+/* The first screen: the board, a line of current, and the text it leads to. */
+.hero {
+  --mm: calc((100vw - 24px) / var(--bw));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  padding-top: 12px;
+}
+.hero__text { padding: 0 var(--gutter) 9px; }
+.hero__text h1 { font-size: clamp(1.15rem, 6.2vw, 2.6rem); white-space: nowrap; }
+.hero__text p { margin-top: 3px; color: var(--ink-2); line-height: 1.3; }
+.hero__board { display: grid; justify-content: center; padding: 4px 0; }
+.hero .wire-down { justify-self: center; margin-top: -4px; }
+.hero__right { display: none; }
+.hero__panel { width: calc(100vw - 24px); margin: 0 auto; }
+
+/* `--bus` is the middle of the gold line that runs down beside the text. Everything on it hangs on a ring. */
+.explain { --bus: calc(var(--mm) * 5); position: relative; padding-left: calc(var(--bus) * 2 + 8px); }
+.explain .bus { top: -1px; height: calc(100% + 1px); }
+.explain:not(:has(.picks)) .bus { height: calc(100% - 23px); }
+/* The line ends in its last ring. */
+.picks li:last-child::after { content: ''; position: absolute; top: 50%; bottom: 0; left: calc(var(--bus) * -1 - 20px); width: 24px; background: var(--page); }
+.node { position: relative; }
+.node::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: calc(var(--bus) * -1 - 8px);
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hole) 0 3.6px, var(--lit-out) 4.2px 9.4px, var(--page) 10px);
+}
+.explain h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 1.375rem; text-transform: uppercase; color: var(--price); }
+.explain h2.node::before { top: 0.55em; }
+.explain h2 span { font-size: 1.0625rem; color: var(--ink); text-transform: none; }
+.explain h2 [lang] { font-size: 1.125rem; }
+.explain p { margin-top: 5px; line-height: 1.42; }
+.explain__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 11px; min-height: 48px; }
+.explain__buy.node::before { top: 24px; }
+.explain__buy::after { content: ''; position: absolute; top: 24px; left: calc(var(--bus) * -1); width: calc(var(--bus) - 1px); height: 1.3px; margin-top: -0.65px; background: var(--lit-out); }
+.explain__buy b { color: var(--price); font-size: 1.125rem; }
+
+.picks { --mm: min(calc(42vw / var(--widest)), calc(88px / var(--highest))); margin-top: 10px; }
+.picks a { display: grid; grid-template-columns: calc(var(--mm) * var(--widest)) 1fr; align-items: center; gap: 14px; min-height: 60px; padding: 5px 0; text-decoration: none; line-height: 1.25; }
+.picks .part { justify-self: center; }
+.picks b { display: block; color: var(--price); }
+.picks .fit { font-size: 0.9375rem; }
+
+.ask { padding: 26px var(--gutter) 0; }
+.ask p { margin-top: 6px; color: var(--ink-2); }
+.ask__two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 420px; margin-top: 14px; }
+.ask__two a { display: grid; justify-items: center; gap: 4px; padding: 12px 8px 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--wire); text-decoration: none; }
+.ask__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 14px !important; }
+.sketch { max-width: 100%; height: auto; }
+.sketch__gold { stroke: var(--lit-out); }
+
+/* The panel is cut into its boards along the dashed lines. */
+.band { margin-top: 36px; padding: 28px var(--side) 0; border-top: 1.5px dashed color-mix(in srgb, var(--line-strong) 60%, transparent); }
+.band > p, .starts__head p { margin-top: 6px; max-width: 62ch; text-wrap: balance; }
+
+.annoy__list { margin-top: 14px; }
+.annoy__list a { position: relative; display: flex; align-items: center; gap: 14px; min-height: 48px; padding-left: 44px; font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
+.annoy__list .ring { position: absolute; left: 14px; }
+.annoy__list li { position: relative; }
+.annoy__list li::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 1.5px; margin-left: -0.75px; background: var(--wire); }
+.annoy__list li:first-child::before { top: 24px; }
+.annoy__list li:last-child::before { bottom: 24px; }
+.ring { flex: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, var(--hole) 0 3.6px, var(--lit-out) 4.2px 9.4px, var(--page) 10px); }
+
+.starts { display: grid; }
+.starts__case { --mm: calc(min(100vw - 72px, 440px) / 430); margin-top: 16px; }
+.starts__list { display: grid; margin-top: 14px; }
+.starts__list label { display: grid; grid-template-columns: 24px 1fr; gap: 14px; padding: 11px 0; border-top: 1.5px dashed var(--line); cursor: pointer; }
+.starts__list label:first-of-type { border-top: 0; }
+.starts__list em { float: right; color: var(--price); font-style: normal; font-weight: 650; }
+.starts__list small { display: block; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.35; }
+.starts__parts { color: var(--ink-2); }
+.starts__go { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 14px !important; }
+
+.three { --mm: min(2.6px, calc((100vw - 32px) / 143.4)); padding-bottom: 40px; }
+/* A large target that does not push the lines apart. */
+.three > p .textlink { margin-block: -10px; }
+.three ul { display: grid; gap: 26px; margin: 14px 0 18px; }
+.three li { display: grid; grid-template-columns: 104px 1fr; column-gap: 18px; align-items: start; }
+.three__part { grid-column: 1 / -1; position: relative; margin: 0 0 14px calc(var(--m, 0) * var(--mm) * -1); }
+.three .sketch { grid-row: 2 / span 2; width: 104px; }
+.three li p { margin-top: 4px; color: var(--ink-2); }
+.loupe { display: block; height: 134px; margin-left: 0; }
+.loupe svg { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.loupe .picture { position: absolute; left: 18px; top: 67px; translate: -50% -50%; }
+.loupe svg + .picture { --mm: 8px; left: 150px; }
+.loupe small { position: absolute; left: 230px; bottom: 8px; max-width: 15ch; line-height: 1.25; }
+
+@media (min-width: 700px) {
+  /* The bus lies down: one line, and every complaint hangs on it. */
+  .annoy__list { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 6px; margin-top: 20px; }
+  .annoy__list a { min-height: 74px; align-items: flex-start; padding: 34px 16px 0 0; }
+  .annoy__list .ring { left: 0; top: 4px; }
+  .annoy__list li::before, .annoy__list li:first-child::before, .annoy__list li:last-child::before { left: 0; right: 0; top: 13.2px; bottom: auto; width: auto; height: 1.6px; margin: 0; }
+  .annoy__list li:nth-child(3n)::before { right: auto; width: 10px; }
+  .starts { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: clamp(32px, 6vw, 96px); }
+  .starts__case { --mm: calc(min(36vw, 470px) / 430); grid-area: 1 / 1 / span 2; margin-top: 0; }
+}
+@media (min-width: 740px) {
+  .three { --mm: min(3px, calc((100vw - 134px) / 3 / 143.4)); }
+  .three ul { grid-template-columns: repeat(3, 1fr); gap: 24px clamp(24px, 3vw, 34px); margin-top: 20px; }
+  .three li { grid-template-columns: 1fr; grid-template-rows: 170px auto auto 1fr; }
+  .three__part { grid-column: 1; align-self: end; }
+  .three .sketch { grid-row: 2; width: 132px; margin-bottom: 10px; }
+}
+/* Too narrow for the words beside the loupe: they go under it. */
+@media (max-width: 319px), (min-width: 740px) and (max-width: 1019px) {
+  .loupe { margin-bottom: 42px; }
+  .loupe small { left: 0; top: 141px; bottom: auto; max-width: none; white-space: nowrap; }
+}
+@media (min-width: 1160px) {
+  .annoy__list { grid-template-columns: repeat(6, auto); }
+  .annoy__list li:nth-child(3n)::before { right: 0; width: auto; }
+  .annoy__list li:last-child::before { right: auto; width: 10px; }
+}
+/* With more room the text stands beside the board, and the current turns to the right. */
+@media (min-width: 700px) {
+  .hero {
+    --mm: clamp(1.5px, min(calc((100svh - 150px) / var(--bh)), calc((100vw - 362px) / var(--bw))), 2.6px);
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 16px var(--side) 0;
+  }
+  .hero__text { grid-column: 1 / -1; padding: 0 0 12px; }
+  .hero__board { align-self: start; padding: 0; }
+  .hero .wire-down, .hero .way-down { display: none; }
+  .hero .way-right { display: block; }
+  .hero__side { position: relative; isolation: isolate; padding-left: calc(var(--mm) * 10); }
+  .hero__right { display: block; position: absolute; z-index: 1; left: 0; top: 0; width: calc(var(--mm) * 34); height: calc(var(--mm) * var(--bh)); }
+  .hero__panel { width: auto; }
+  .explain { --bus: calc(var(--mm) * 4); padding-top: 6px; }
+  .explain .bus { top: 18px; height: calc(100% - 18px); }
+  .explain:not(:has(.picks)) .bus { height: calc(100% - 42px); }
+  /* Here the names have room for one line, under the part and not beside it. */
+  .picks { --mm: min(calc(220px / var(--widest)), calc(80px / var(--highest))); margin-top: 16px; }
+  .picks a { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; }
+  .picks .part { justify-self: start; }
+  .picks__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-stretch: 90%; }
+  .picks__text:has(.fit) > :first-child { flex-basis: 100%; }
+}
+@media (min-width: 700px) and (max-width: 979px) {
+  .explain h2 { font-size: 1.25rem; }
+  .explain h2 span, .explain h2 [lang] { font-size: 1rem; }
+  .hero__ask { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr minmax(0, 400px); align-items: center; gap: 0 40px; padding: 30px 0 0; }
+  .hero__ask h2 { align-self: end; }
+  .hero__ask p { align-self: start; }
+  .hero__ask > :last-child { grid-area: 1 / 2 / span 2; align-self: center; margin: 0 !important; }
+}
+@media (min-width: 980px) {
+  .hero {
+    --mm: clamp(1.6px, min(calc((100svh - 104px) / var(--bh)), calc((100vw - 590px) / var(--bw))), 3.1px);
+    grid-template-columns: minmax(230px, 1fr) auto minmax(276px, 1fr);
+    grid-template-rows: auto 1fr;
+    padding: 20px var(--side) 22px;
+  }
+  .hero__text { grid-area: 1 / 1; margin-right: 34px; padding: calc(var(--mm) * 12) 0 0; container-type: inline-size; }
+  /* As large as the second line allows: "parts that fit". */
+  .hero__text h1 { white-space: normal; font-size: 2.6vw; font-size: min(13.9cqw, 3.5rem); line-height: 1; }
+  .hero__text p { margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.45; }
+  .hero__ask { grid-area: 2 / 1; align-self: end; padding: 24px 34px 10px 0; }
+  .hero__ask .ask__links { margin-right: -26px; }
+  .hero__board { grid-area: 1 / 2 / span 2; }
+  .hero__side { grid-area: 1 / 3 / span 2; }
+}
+/* A square board is as wide as a long one and stands taller. It must leave enough room for the panel. */
+@media (min-width: 1180px) {
+  .hero {
+    --mm: clamp(1.6px, min(calc((100svh - 104px) / var(--bh)), calc((100vw - 650px) / var(--bw))), 3.1px);
+    grid-template-columns: minmax(230px, 1fr) auto minmax(338px, 1fr);
+  }
+}

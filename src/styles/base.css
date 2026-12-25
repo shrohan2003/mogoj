@@ -1,0 +1,272 @@
+@font-face {
+  font-family: 'Saira';
+  src: url('/fonts/saira.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  src: url('/fonts/bangla.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0980-09FF, U+200C-200D;
+}
+/* Stands in for the first moment and takes the same room, so nothing jumps. */
+@font-face {
+  font-family: 'Saira Wait';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 98%;
+  ascent-override: 116%;
+  descent-override: 45%;
+  line-gap-override: 0%;
+}
+
+/* Night: a matt black panel, gold and dim light. */
+[data-mode='night'] {
+  color-scheme: dark;
+  --page: #0a0c0b;
+  --raised: #121614;
+  --deep: #000;
+  --edge: #2b332f;
+  --line: #29312c;
+  --line-strong: #56615a;
+  --ink: #eceee7;
+  --ink-2: #acb5ae;
+  --price: #ecc06a;
+  --wire: #7d622c;
+  --lit: #ffd98c;
+  --lit-out: #f0c266;
+  --pad: linear-gradient(170deg, #ffe2a0, #dfb25a 38%, #c08f38);
+  --pad-ink: #181102;
+  --hole: #000;
+  --solder: radial-gradient(circle at 36% 30%, #fff, #c9cfca 45%, #7d8580);
+  --fits: #74e4cb;
+  --no: #ff8468;
+  --mask: #141a17;
+  --metal: linear-gradient(#cfd5d1, #8d9590 55%, #6f7772);
+  --shade: rgb(0 0 0 / 0.5);
+  --veil: rgb(0 0 0 / 0.72);
+}
+/* Day: a white panel under a bench lamp, the board in classic green. */
+[data-mode='day'] {
+  color-scheme: light;
+  --page: #edf1ea;
+  --raised: #fbfdf9;
+  --deep: #aab6ac;
+  --edge: #f9fbf7;
+  --line: #ccd5cc;
+  --line-strong: #7f8d83;
+  --ink: #121b16;
+  --ink-2: #46534b;
+  --price: #7c5200;
+  --wire: #c79a3c;
+  --lit: #fff0b4;
+  --lit-out: #b67a08;
+  --pad: linear-gradient(170deg, #ffe9b4, #e6b850 40%, #d09c33);
+  --pad-ink: #181102;
+  --hole: #4d3a0d;
+  --solder: radial-gradient(circle at 36% 30%, #fff, #d3d9d4 45%, #7d8780);
+  --fits: #006058;
+  --no: #ab3014;
+  --mask: #1c6b45;
+  --metal: linear-gradient(#ffffff, #cdd4cf 55%, #a3ada6);
+  --shade: rgb(30 45 36 / 0.22);
+  --veil: rgb(20 32 26 / 0.45);
+}
+
+/* The two edges of the page. Header, board, lists and footer all start and end here. */
+:root {
+  --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --side: max(var(--gutter), calc(50% - 780px));
+}
+@media (min-width: 1024px) { :root { --gutter: 28px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  /* What the keyboard or a link brings into view must not lie under the header. */
+  scroll-padding: calc(68px + env(safe-area-inset-top)) 0 14px;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--ink);
+  font: 450 1rem/1.5 'Saira', 'Saira Wait', 'Anek Bangla', sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+h1, h2, h3, .wide {
+  font-stretch: 125%;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 3.4rem); }
+h2 { font-size: clamp(1.3rem, 1.05rem + 1.1vw, 2rem); }
+h3 { font-size: 1.125rem; }
+p { text-wrap: pretty; }
+[lang='bn'] { font-family: 'Anek Bangla', 'Saira', sans-serif; font-weight: 600; }
+.narrow { font-stretch: 80%; }
+.whole { white-space: nowrap; }
+.quiet { color: var(--ink-2); }
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A drawn control lies on the real one. It has the size of its label, so browsers and screen readers know the whole place. */
+label:has(> .hidden) { position: relative; }
+input.hidden { inset: 0; width: 100%; height: 100%; margin: 0; }
+:focus-visible { outline: 2.5px solid var(--lit-out); outline-offset: 3px; }
+main:focus { outline: none; }
+[data-wait] :is(main, footer, .mypc) { visibility: hidden; }
+::selection { background: #dfb25a; color: #181102; }
+
+[data-mode='night'] .only-day, [data-mode='day'] .only-night { display: none; }
+
+/* Buttons are gold pads. The ring around them is the gap that a board leaves free around every pad. */
+.pad {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 5px;
+  background: var(--pad);
+  color: var(--pad-ink);
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 0 0 2.5px var(--page), 0 0 0 4px var(--wire);
+  transition: filter 0.15s, transform 0.15s;
+}
+.pad:active { transform: translateY(1px); }
+.pad:disabled { background: none; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--line-strong); cursor: default; }
+.pad:focus-visible { outline-offset: 6px; }
+.pad--line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--wire); }
+.textlink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (hover: hover) {
+  .pad:hover:not(:disabled) { filter: brightness(1.08); }
+  .pad--line:hover { box-shadow: inset 0 0 0 1.5px var(--lit-out); }
+}
+
+/* A choice in a row of equal sizes. The chosen one is gold-plated. */
+.tile { display: grid; place-content: center; min-height: 46px; padding: 4px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--line-strong); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+.tile small { color: var(--ink-2); font-size: 0.875rem; font-weight: 450; }
+.tile[aria-current], .tile[aria-pressed='true'], :checked + .tile { background: var(--pad); color: var(--pad-ink); box-shadow: none; }
+.tile[aria-current] small { color: inherit; }
+
+/* A text that unfolds. The browser's own triangle looks different everywhere, so the shop brings its arrow. */
+summary { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ''; flex: none; width: 9px; height: 9px; margin-left: 2px; border: solid var(--lit-out); border-width: 2.5px 2.5px 0 0; rotate: 45deg; transition: rotate 0.2s; }
+[open] > summary::before { rotate: 135deg; }
+
+/* Through-hole for one answer out of many: the chosen one is soldered. */
+.hole {
+  flex: none;
+  display: block;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hole) 0 5px, #dfb25a 5.6px 10.6px, #8a6425 11px 11.4px, transparent 12px);
+}
+.hole::after {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: var(--solder);
+  opacity: 0;
+  scale: 0.5;
+  transition: opacity 0.15s, scale 0.2s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+:checked + .hole::after, [aria-pressed='true'] > .hole::after, .hole.is-on::after { opacity: 1; scale: 1; }
+
+/* Jumper for yes and no: two gold pins, and a cap that joins them. */
+.jumper {
+  flex: none;
+  display: block;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 3px;
+  background: radial-gradient(circle at 12px 12px, #f6d489 0 2.6px, #9b7330 3px 3.6px, transparent 4px), radial-gradient(circle at 28px 12px, #f6d489 0 2.6px, #9b7330 3px 3.6px, transparent 4px), var(--deep);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+[data-mode='day'] .jumper { background-color: #26302b; }
+.jumper::after {
+  content: '';
+  position: absolute;
+  inset: 4px 5px;
+  border-radius: 3px;
+  background: linear-gradient(#fdfefb, #d5dbd6 50%, #aab2ac);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  translate: 0 -9px;
+  transition: opacity 0.12s, translate 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+:checked + .jumper::after, [aria-pressed='true'] > .jumper::after { opacity: 1; translate: 0 0; }
+
+/* Fits, does not fit, one more question: always a sign, a colour and a word. It stands in a line of text like a word. */
+.fit { font-weight: 650; line-height: 1.2; }
+.fit svg { display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.35em; vertical-align: -0.22em; }
+.fit--fits, .fit--swap { color: var(--fits); }
+.fit--no { color: var(--no); }
+.fit--ask { color: var(--ink); }
+
+.field { display: grid; gap: 0.3rem; }
+.field label, .label { font-weight: 600; }
+.field em, .error { text-wrap: balance; color: var(--no); font-style: normal; font-weight: 600; }
+input:not([type='checkbox'], [type='radio']), select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--raised);
+  font-size: 1rem;
+}
+input[aria-invalid='true'] { border-color: var(--no); }
+input::placeholder { color: var(--ink-2); opacity: 1; }
+input:placeholder-shown { text-overflow: ellipsis; }
+input[type='search']::-webkit-search-cancel-button { display: none; }
+
+.page { padding: 22px var(--side) 64px; }
+.page > h1, .upgrade__ask h1, .contact h1, .lost h1 { margin-bottom: 0.5rem; }
+.lead { max-width: 58ch; color: var(--ink-2); font-size: 1.0625rem; text-wrap: balance; }
+
+/* A V-cut: along such a line a panel is broken into its boards. */
+.vcut { border: 0; border-top: 1.5px dashed var(--line-strong); opacity: 0.6; margin: 0; }
+
+@keyframes click-above { from { opacity: 0; transform: translate(-2%, -5%) scale(1.09); } 62% { opacity: 1; transform: none; } 78% { transform: translateY(-1.2%) scale(1.006); } }
+@keyframes click-left { from { opacity: 0; transform: translateX(-34%); } 60% { opacity: 1; } 74% { transform: none; } 86% { transform: translateX(-1.4%); } }
+@keyframes click-right { from { opacity: 0; transform: translateX(34%); } 60% { opacity: 1; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes breathe { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

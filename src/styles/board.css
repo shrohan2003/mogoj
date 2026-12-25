@@ -1,0 +1,128 @@
+/* `--mm` is the length of one millimetre. Every drawing and every position is a multiple of it. */
+.picture { display: block; width: calc(var(--mm) * var(--w)); height: calc(var(--mm) * var(--h)); }
+.picture img { width: 100%; height: 100%; }
+
+.board {
+  --lines: var(--lit);
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: calc(var(--mm) * var(--w));
+  height: calc(var(--mm) * var(--h));
+}
+.board__base { position: absolute; left: calc(var(--mm) * var(--m) * -1); top: calc(var(--mm) * var(--m) * -1); transform: translateZ(0); }
+.board__lines, .board__frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.frame__gap { fill: var(--deep); }
+.frame__edge { fill: none; stroke: var(--edge); stroke-width: 0.35; }
+.frame__tab { fill: var(--page); }
+.frame__holes { fill: none; stroke: var(--deep); stroke-width: 1; stroke-linecap: round; }
+
+.on-board { position: absolute; left: calc(var(--mm) * var(--x)); top: calc(var(--mm) * var(--y)); pointer-events: none; }
+.enter-above { animation: click-above 0.34s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+.enter-left { animation: click-left 0.42s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+.enter-right { animation: click-right 0.42s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+
+.lit { fill: none; stroke: var(--lines); stroke-linejoin: round; animation: appear 0.5s backwards; }
+.lit__wire, .lit__out { stroke-width: 0.86; }
+.lit__out { stroke: var(--lit-out); }
+.lit__glow { stroke-width: 4.2; opacity: 0.17; }
+.lit-sign { fill: var(--lines); font-family: 'Saira', sans-serif; font-weight: 700; font-stretch: 125%; font-variant-ligatures: none; animation: appear 0.4s backwards; }
+.lit-logo { fill: none; stroke: var(--lines); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; animation: appear 0.5s 0.25s backwards; }
+.board__led circle { fill: #74e4cb; opacity: 0.28; }
+.board__led rect { fill: #b9fff0; }
+.spark {
+  position: absolute;
+  left: calc(var(--mm) * -5);
+  top: calc(var(--mm) * -5);
+  width: calc(var(--mm) * 10);
+  height: calc(var(--mm) * 10);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 10%, #ffedc2 26%, rgb(255 206 112 / 0.45) 44%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.board__touch {
+  position: absolute;
+  left: calc(var(--mm) * var(--x));
+  top: calc(var(--mm) * var(--y));
+  width: calc(var(--mm) * var(--w));
+  height: calc(var(--mm) * var(--h));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: manipulation;
+}
+/* The corners that a silkscreen prints around a place for a part. */
+.board__touch::before {
+  --mark: var(--lines);
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  background:
+    linear-gradient(var(--mark) 0 0) 0 0 / 11px 1.5px, linear-gradient(var(--mark) 0 0) 0 0 / 1.5px 11px,
+    linear-gradient(var(--mark) 0 0) 100% 0 / 11px 1.5px, linear-gradient(var(--mark) 0 0) 100% 0 / 1.5px 11px,
+    linear-gradient(var(--mark) 0 0) 0 100% / 11px 1.5px, linear-gradient(var(--mark) 0 0) 0 100% / 1.5px 11px,
+    linear-gradient(var(--mark) 0 0) 100% 100% / 11px 1.5px, linear-gradient(var(--mark) 0 0) 100% 100% / 1.5px 11px;
+  background-repeat: no-repeat;
+}
+.board__touch[aria-pressed='true']::before { opacity: 1; }
+/* A graphics card lies over its own marks. */
+.board__touch.is-covered[aria-pressed='true']::before { opacity: 0; }
+.board__touch:focus-visible { outline: 2.5px solid var(--lines); outline-offset: 2px; }
+@media (hover: hover) { .board__touch:hover:not([aria-pressed='true'])::before { opacity: 0.6; --mark: #fff; } }
+
+.board__free {
+  position: absolute;
+  left: calc(var(--mm) * var(--x));
+  top: calc(var(--mm) * var(--y));
+  width: calc(var(--mm) * var(--w));
+  height: calc(var(--mm) * var(--h));
+  border: 1.5px solid #74e4cb;
+  border-radius: 3px;
+  background: rgb(116 228 203 / 0.16);
+  box-shadow: 0 0 calc(var(--mm) * 5) rgb(116 228 203 / 0.45);
+  animation: breathe 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* The board as a small sign. */
+.mini { flex: none; width: auto; height: 34px; }
+.mini__board { fill: var(--mask); stroke: var(--lit-out); stroke-width: 6; }
+.mini__part { fill: none; stroke: #b98d3e; stroke-width: 5; }
+.mini__chip { fill: #dfb25a; }
+.mini__stick { fill: #f4f5ef; }
+.mini__free { fill: #74e4cb; }
+
+/* The gold line outside the board. Beside a text it runs down at `--bus`. */
+.trace { overflow: visible; pointer-events: none; }
+.trace path { fill: none; stroke: var(--wire); stroke-linejoin: round; }
+.trace.is-lit path { stroke: var(--lit-out); }
+/* From the lower edge of a board to the text below it. */
+.wire-down { display: block; position: relative; z-index: 1; width: calc(var(--mm) * var(--bw)); height: calc(var(--mm) * 17); }
+.way-right { display: none; }
+.bus { position: absolute; overflow: hidden; left: calc(var(--bus) - var(--mm) * 5); width: calc(var(--mm) * 10); }
+
+.unknown { fill: none; stroke: var(--lines); stroke-width: 0.9; stroke-dasharray: 4 3; }
+
+.part { display: block; position: relative; }
+.part__back, .part__front { position: absolute; }
+.part__front { left: calc(var(--mm) * 7); top: calc(var(--mm) * 15); }
+div.part { width: calc(var(--mm) * var(--w)); height: calc(var(--mm) * var(--h)); }
+div.part > .board { position: absolute; left: calc(var(--mm) * 6); top: calc(var(--mm) * 6); }
+
+/* The floor, and a ruler that stands on it. */
+.stage { position: relative; display: grid; justify-items: center; align-items: end; height: calc(var(--mm) * 462); padding-left: 38px; border-bottom: 1.5px solid var(--line-strong); }
+.stage__ruler { position: absolute; left: 0; bottom: 0; width: 30px; height: 100%; border-left: 1.5px solid var(--ink-2); color: var(--ink-2); font-size: 0.6875rem; line-height: 1; background: repeating-linear-gradient(0deg, transparent 0 calc(var(--mm) * 100 - 1px), var(--ink-2) 0 calc(var(--mm) * 100)) 0 100% / 10px 100% no-repeat, repeating-linear-gradient(0deg, transparent 0 calc(var(--mm) * 20 - 1px), var(--ink-2) 0 calc(var(--mm) * 20)) 0 100% / 5px 100% no-repeat; }
+.stage__ruler span { position: absolute; left: 14px; bottom: calc(var(--mm) * var(--at)); translate: 0 50%; }
+.stage__ruler b { position: absolute; left: 14px; bottom: 5px; font-weight: 450; }
+
+/* An open case. The board and every part in it use the same millimetre. */
+.case { position: relative; isolation: isolate; width: calc(var(--mm) * var(--w)); height: calc(var(--mm) * var(--h)); }
+.case__base { position: absolute; left: calc(var(--mm) * var(--m) * -1); top: calc(var(--mm) * var(--m) * -1); transition: opacity 0.3s; }
+.case__base.is-ghost { opacity: 0.45; }
+.case__board { position: absolute; left: calc(var(--mm) * var(--x)); top: calc(var(--mm) * var(--y)); }

@@ -1,0 +1,122 @@
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 0.6rem 1rem; background: var(--pad); color: var(--pad-ink); border-radius: 5px; }
+.skip:focus { top: 8px; }
+
+/* On a short page the footer still lies at the bottom of the window. */
+#root { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+main { flex: 1 0 auto; }
+
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: env(safe-area-inset-top) var(--side) 0;
+  background: var(--page);
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--line-strong) 60%, transparent);
+  overflow-x: clip;
+}
+/* While the file of a page is on its way, a light runs along the line. */
+.rail::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 34%; height: 2.5px; background: linear-gradient(90deg, transparent, var(--lit-out) 75%, transparent); opacity: 0; transform: translateX(-100%); }
+[data-busy] .rail::after { opacity: 1; animation: run-along 1.1s linear 0.1s infinite; }
+@keyframes run-along { to { transform: translateX(295%); } }
+@media (prefers-reduced-motion: reduce) { [data-busy] .rail::after { width: 100%; transform: none; } }
+/* The last icon has air around it. Without the shift its drawing would not reach the edge. */
+.rail__in { display: flex; align-items: center; gap: 4px; height: 56px; margin-right: -10px; }
+.brand { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding-right: 4px; text-decoration: none; }
+.brand svg { width: 30px; height: 34px; overflow: visible; }
+.brand__name { font-size: 1.1875rem; line-height: 1; }
+.brand [lang] { display: none; }
+
+.mypc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0 auto 0 6px;
+  padding: 0 4px;
+  font-stretch: 80%;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.1;
+  text-decoration: none;
+}
+/* On a small phone the words are enough, the drawing needs its place. */
+.mypc .mini { display: none; }
+.mypc span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; text-wrap: balance; }
+.led { flex: none; width: 9px; height: 6px; border-radius: 1px; background: var(--line-strong); }
+.led.is-asking { background: #dfb25a; box-shadow: 0 0 7px 1px rgb(223 178 90 / 0.6); }
+
+.icon { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 5px; background: none; text-decoration: none; }
+.icon svg { width: 25px; height: 25px; }
+.icon b {
+  position: absolute;
+  right: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--pad);
+  color: var(--pad-ink);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+/* A slide switch as it is soldered to boards: steel shell, black window, a knob that sits left or right. */
+.slide { position: relative; display: grid; place-items: center; width: 62px; height: 44px; padding: 0; border: 0; background: none; touch-action: manipulation; }
+.slide__shell { position: relative; display: block; width: 56px; height: 28px; border-radius: 3px; background: var(--metal); box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 2px 4px var(--shade); }
+.slide__shell::before { content: ''; position: absolute; inset: 5px; border-radius: 2px; background: #0b0d0c; box-shadow: inset 0 1px 3px #000; }
+.slide__marks { position: absolute; inset: 5px; display: flex; justify-content: space-between; align-items: center; padding: 0 5px; color: #f1d08a; }
+.slide__marks svg { width: 13px; height: 13px; }
+.slide__knob { position: absolute; top: 3px; left: 4px; width: 25px; height: 22px; border-radius: 2px; background: repeating-linear-gradient(90deg, #4b534f 0 1.5px, #222825 1.5px 3.5px), #2b312e; border: 1px solid #000; box-shadow: 0 2px 3px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25); transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
+[data-mode='day'] .slide__knob { transform: translateX(23px); }
+
+.nav { display: none; }
+
+.dialog { width: min(100% - 24px, 560px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 6px; background: var(--raised); color: var(--ink); overflow: auto; overscroll-behavior: contain; box-shadow: 0 0 0 1.5px var(--wire), 0 24px 60px var(--shade); }
+.dialog:focus { outline: none; }
+.dialog::backdrop { background: var(--veil); }
+.dialog__body { position: relative; padding: 22px 20px 24px; }
+.dialog__close { float: right; min-height: 44px; margin: -10px -8px 0 10px; padding: 0 12px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.dialog--menu { width: min(100% - 24px, 420px); margin: calc(env(safe-area-inset-top) + 62px) 12px auto auto; }
+.menu a { display: flex; align-items: baseline; gap: 10px; min-height: 48px; padding: 8px 0; border-top: 1.5px dashed var(--line); text-decoration: none; }
+.menu { clear: both; }
+.menu__title { font-size: 1.125rem; line-height: 24px; }
+.menu b { font-size: 1.0625rem; }
+.menu small { margin-left: auto; color: var(--ink-2); font-size: 0.875rem; font-stretch: 85%; text-align: right; }
+
+.footer { border-top: 1.5px dashed color-mix(in srgb, var(--line-strong) 60%, transparent); padding: 26px var(--side) calc(30px + env(safe-area-inset-bottom)); font-size: 0.9375rem; }
+.footer__in { display: grid; gap: 14px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.footer nav a, .footer small a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer p { max-width: 60ch; color: var(--ink-2); }
+.footer small { font-size: 0.875rem; font-stretch: 90%; line-height: 1.35; color: var(--ink-2); }
+
+@media (min-width: 400px) { .rail__in { gap: 6px; } .mypc { font-size: 0.9375rem; } }
+@media (min-width: 700px) { .mypc .mini { display: block; } }
+@media (max-width: 374px) { .brand { gap: 5px; padding: 0; } .brand__name { font-size: 1.0625rem; } .mypc { margin-left: 8px; font-stretch: 75%; } }
+@media (max-width: 339px) { .brand__name { position: absolute; clip-path: inset(50%); } .mypc { margin-left: 0; font-size: 0.8125rem; } }
+@media (min-width: 1024px) {
+  .rail__in { gap: 10px; height: 64px; }
+  .brand { gap: 11px; }
+  .brand__name { font-size: 1.375rem; }
+  .brand [lang] { display: block; font-size: 1.125rem; line-height: 1; color: var(--price); }
+  .nav { display: flex; gap: 2px; margin: 0 auto 0 18px; }
+  .nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 550; text-decoration: none; }
+  .nav a[aria-current] { box-shadow: inset 0 -3px 0 #dfb25a; }
+  .mypc { margin: 0 6px 0 0; padding: 0 10px; font-stretch: 90%; }
+  .icon--menu { display: none; }
+  .footer__in { grid-template-columns: 1fr auto; align-items: center; }
+  .footer nav { justify-content: flex-end; }
+}
+@media (min-width: 1024px) and (hover: hover) { .nav a:hover { box-shadow: inset 0 -3px 0 var(--wire); } }
+
+/* The new solder mask runs over the page from one side to the other. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: wipe 0.55s cubic-bezier(0.6, 0, 0.3, 1); }
+::view-transition-group(root) { animation: none; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+[data-mode='night']::view-transition-new(root) { animation-name: wipe-back; }
+@keyframes wipe-back { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }

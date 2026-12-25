@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c0b" />
+    <meta name="darkreader-lock" />
+    <script>
+      // Night is the default. A saved day choice is applied before the first paint.
+      try {
+        if (localStorage.getItem('mogoj-mode') === 'day') {
+          document.documentElement.dataset.mode = 'day'
+          document.querySelector('meta[name="theme-color"]').content = '#edf1ea'
+        }
+        // The page was built for a first visit. With a saved PC, bag or wishlist, or an address that says what to show,
+        // it waits a moment for the right content instead of jumping.
+        const page = location.pathname.replace(/\/$/, '').split('/').pop()
+        const list = localStorage.getItem(page === 'wishlist' ? 'mogoj.wishlist' : 'mogoj.bag')
+        const told = /[?&](q|for|only|fits|stock|sort|parts|it|is)=/.test(location.search)
+        if (told || localStorage.getItem('mogoj.pc') || (['wishlist', 'bag', 'checkout'].includes(page) && list && list !== '[]')) {
+          document.documentElement.dataset.wait = ''
+          setTimeout(() => delete document.documentElement.dataset.wait, 3000)
+        }
+      } catch {}
+
+      // The page can be seen a moment before its script is awake. The last tap from that moment is kept, a light runs
+      // in the header, and earlyTap.ts repeats it. Links need no help.
+      window.keepTap = (event) => {
+        const control = event.target.closest('button, label')
+        if (control) event.preventDefault()
+        window.earlyTap = control
+        document.documentElement.toggleAttribute('data-busy', !!control)
+      }
+      document.addEventListener('click', window.keepTap, true)
+    </script>
+    <link rel="preload" href="/fonts/saira.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!--head-->
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
